@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="calculater.css">
+    <title>calculater</title>
+</head>
+<body>
+    <div class="cointainer">
+        <div class="calulator">
+            <form class="calc">
+            <div>
+            <input type="text" id="main-screen" readonly="true" class="result" style="width: 300px;text-align: right
+                ;">
+                
+            </div>
+            <div>
+                <input type="button" value="AC"  onclick="ac();">
+                <input type="button" value="DEL" onclick="del();">
+                <input type="button" onclick="calculate();" value="=">
+                <input type="button" value="+" onclick="putval('plus');" id="plus" >
+                
+            </div>
+            <div>
+                <input type="button" value="7" onclick="putval('seven');" id="seven">
+                <input type="button" value="8" onclick="putval('eight');" id="eight">
+                <input type="button" value="9" onclick="putval('nine');" id="nine">
+                <input type="button" value="/" onclick="putval('divide');" id="divide">
+            </div>
+            <div>
+                <input type="button" value="4" onclick="putval('four');" id="four">
+                <input type="button" value="5" onclick="putval('five');" id="five">
+                <input type="button" value="6" onclick="putval('six');" id="six">
+                <input type="button" value="*" onclick="putval('mult');" id="mult" >
+            </div>
+            <div>
+                <input type="button" value="1" onclick="putval('one');" id="one">
+                <input type="button" value="2" onclick="putval('two');" id="two">
+                <input type="button" value="3" onclick="putval('three');" id="three">
+                <input type="button" value="-"  onclick="putval('sub');" id="sub" >
+            </div>
+            <div>
+                <input type="button" value="0" onclick="putval('zero');" id="zero">
+                <input type="button" value="00" onclick="putval('doublezero');" id="doublezero">
+                <input type="button" value="." style="width:130px" onclick="putval('dot');" id="dot" >
+                
+            </div>
+
+            </form>
+        </div>
+        
+
+    </div>
+    <script>
+       function putval(element)
+       {
+          document.getElementById('main-screen').value += document.getElementById(element).value;
+       }
+       function calculate()
+       {
+         var res= eval( document.getElementById('main-screen').value);
+
+         document.getElementById('main-screen').value = res;
+       }
+
+       function del() {
+          var val = document.getElementById('main-screen').value;
+
+          document.getElementById('main-screen').value = '';
+
+          for(i=0; i<val.length-1; i++) {
+            document.getElementById('main-screen').value += val[i];
+          }
+       }
+       function ac()
+       {
+        document.getElementById('main-screen').value = '';
+       }
+
+        
+    </script>
+
+</body>
+</html>
